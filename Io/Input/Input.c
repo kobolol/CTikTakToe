@@ -1,5 +1,6 @@
 #include "Input.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 void boolQuestion(bool* pBool, char* question) {
     char input;
@@ -15,10 +16,17 @@ void boolQuestion(bool* pBool, char* question) {
 
 int intQuestion(const char* question, int includedMin, int includedMax) {
     int input;
+    char line[64];
 
-    do {
-        printf("%s (Muss innerhalb von %d und %d liegen): ", question, includedMin, includedMax);
-    } while (scanf(" %d", &input) != 1 || input < includedMin || input > includedMax);
+    while (true) {
+        printf("%s (%d bis %d): ", question, includedMin, includedMax);
 
-    return input;
+        if (fgets(line, sizeof(line), stdin) == NULL) {
+            continue;
+        }
+
+        if (sscanf(line, "%d", &input) == 1 && input >= includedMin && input <= includedMax) {
+            return input;
+        }
+    }
 }
