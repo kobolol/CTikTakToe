@@ -3,8 +3,29 @@
 //
 
 #include "Loop.h"
+
+#include <stdio.h>
+
 #include "../../Io/Output/Output.h"
+#include "../../Io/Input/Input.h"
+
+static char mapPlayerToChar(PlayerOption player);
 
 void mainLoop(FieldState* gameField, int height, int width) {
-    printField(gameField, height, width);
+    PlayerOption currentPlayer = X;
+    bool gameRunning = true;
+
+    while (gameRunning) {
+        printField(gameField, height, width);
+
+        char placeQuestion[64];
+        snprintf(placeQuestion, sizeof(placeQuestion),
+                 "Spieler %c, welches Feld?",
+                 mapPlayerToChar(currentPlayer));
+        int result = intQuestion(placeQuestion, 1, height * width);
+    }
+}
+
+static char mapPlayerToChar(const PlayerOption player) {
+    return player == X ? 'X' : 'O';
 }

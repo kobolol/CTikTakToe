@@ -9,6 +9,7 @@
 static void printRow(char* firstPart, char* lastPart, char* middlePart, int middlePartCount);
 static void printPlaceHolderRow(int width);
 
+// TODO: Show hints what field has which number
 void printField(FieldState* gameField, const int height, const int width) {
     printf("\033[2J\033[H");
     for (int y = 0; y < height; y++) {

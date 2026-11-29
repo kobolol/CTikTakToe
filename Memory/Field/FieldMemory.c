@@ -10,9 +10,9 @@ char readField(const FieldState* gameField, const int width, const int x, const 
     switch (field) {
         case LEER:
             return ' ';
-        case SPIELER_X:
+        case PLAYER_X:
             return 'X';
-        case SPIELER_O:
+        case PLAYER_O:
             return 'O';
     }
 

@@ -13,7 +13,7 @@ int main() {
     bool endGame = false;
     FieldState* pGameField;
 
-    // Game Loop
+    // App Loop
     while (!endGame) {
         greetings("Tik Tak Toe");
 

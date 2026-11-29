@@ -7,8 +7,13 @@
 
 typedef enum {
     LEER = 0,
-    SPIELER_X = 1,
-    SPIELER_O = 2
+    PLAYER_X = 1,
+    PLAYER_O = 2
 } FieldState;
+
+typedef enum {
+    X = 0,
+    O = 1
+} PlayerOption;
 
 #endif //TIKTAKTOE_ENUMS_H
