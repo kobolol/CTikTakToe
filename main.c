@@ -54,19 +54,10 @@ static void printField(FieldState* gameField, const int height, const int width)
     for (int y = 0; y < height; y++) {
         // Erste Zeile
         if (y == 0) {
-            printf("┌───────");
-            for (int x = 0; x < width - 1; x++) {
-                printf("┬───────");
-            }
-            printf("┐\n");
-
+            printRow("┌───────", "┐", "┬───────", width - 1);
         }
         else {
-            printf("├───────");
-            for (int x = 0; x < width - 1; x++) {
-                printf("┼───────");
-            }
-            printf("┤\n");
+            printRow("├───────", "┤", "┼───────", width - 1);
         }
 
         // Zweite Zeile
@@ -84,11 +75,7 @@ static void printField(FieldState* gameField, const int height, const int width)
 
         // Letzte Zeile (wenn letztes Element)
         if (y == height - 1) {
-            printf("└───────");
-            for (int x = 0; x < width - 1; x++) {
-                printf("┴───────");
-            }
-            printf("┘\n");
+            printRow("└───────", "┘", "┴───────", width - 1);
         }
     }
 
