@@ -13,7 +13,7 @@ void boolQuestion(bool* pBool, char* question) {
     }
 }
 
-int intQuestion(char* question, int includedMin, int includedMax) {
+int intQuestion(const char* question, int includedMin, int includedMax) {
     int input;
 
     do {

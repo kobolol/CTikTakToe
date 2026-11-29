@@ -6,6 +6,9 @@
 #include "Output.h"
 #include "../../Memory/Field/FieldMemory.h"
 
+static void printRow(char* firstPart, char* lastPart, char* middlePart, int middlePartCount);
+static void printPlaceHolderRow(int width);
+
 void printField(FieldState* gameField, const int height, const int width) {
     printf("\033[2J\033[H");
     for (int y = 0; y < height; y++) {
@@ -39,7 +42,7 @@ void printField(FieldState* gameField, const int height, const int width) {
     printf("\n\n");
 }
 
-void greetings(char* gameName) {
+void greetings(const char* gameName) {
     printf("\033[2J\033[H");
 
     printf("------- %s -------\n", gameName);

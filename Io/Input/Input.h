@@ -6,6 +6,6 @@
 #define TIKTAKTOE_INPUT_H
 
 void boolQuestion(bool* pBool, char* question);
-int intQuestion(char* question, int includedMin, int includedMax);
+int intQuestion(const char* question, int includedMin, int includedMax);
 
 #endif //TIKTAKTOE_INPUT_H
