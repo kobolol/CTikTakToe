@@ -8,6 +8,7 @@
 
 #include "../../Io/Output/Output.h"
 #include "../../Io/Input/Input.h"
+#include "../Core/Actions/Action.h"
 
 static char mapPlayerToChar(PlayerOption player);
 
@@ -23,6 +24,8 @@ void mainLoop(FieldState* gameField, int height, int width) {
                  "Spieler %c, welches Feld?",
                  mapPlayerToChar(currentPlayer));
         int result = intQuestion(placeQuestion, 1, height * width);
+
+        performNextStep(gameField, result, currentPlayer);
     }
 }
 
