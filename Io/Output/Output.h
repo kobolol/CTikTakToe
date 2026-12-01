@@ -8,7 +8,7 @@
 #include "../../Types/Enums.h"
 
 // Kann Felder ab 3x3 bis int::MaxxInt::Max darstellen
-void printField(FieldState* gameField, int height, int width);
+void printField(const FieldState* gameField, int height, int width);
 void greetings(const char* gameName);
 
 #endif //TIKTAKTOE_OUTPUT_H
