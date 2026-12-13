@@ -9,6 +9,7 @@
 #include "../../Io/Output/Output.h"
 #include "../../Io/Input/Input.h"
 #include "../Core/Actions/Action.h"
+#include "../Core/Checks/Checks.h"
 
 static char mapPlayerToChar(PlayerOption player);
 static void switchCurrentPlayer(PlayerOption* currentPlayer);
@@ -27,6 +28,13 @@ void mainLoop(FieldState* gameField, const int height, const int width) {
         int const result = intQuestion(placeQuestion, 1, height * width);
 
         performNextStep(gameField, result, currentPlayer);
+
+        FieldState winnerResult = CheckWin(gameField, height, width);
+        if (winnerResult != EMTPY) {
+            printField(gameField, height, width);
+            printf("Spieler %c hat gewonnen!\n", mapPlayerToChar(winnerResult - 1));
+            gameRunning = false;
+        }
 
         switchCurrentPlayer(&currentPlayer);
     }
