@@ -6,7 +6,7 @@
 #define TIKTAKTOE_ENUMS_H
 
 typedef enum {
-    LEER = 0,
+    EMTPY = 0,
     PLAYER_X = 1,
     PLAYER_O = 2
 } FieldState;

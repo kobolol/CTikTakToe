@@ -14,4 +14,6 @@ add_executable(TikTakToe main.c
         Game/Loop/Loop.c
         Game/Loop/Loop.h
         Game/Core/Actions/Action.c
-        Game/Core/Actions/Action.h)
+        Game/Core/Actions/Action.h
+        Game/Core/Checks/Checks.c
+        Game/Core/Checks/Checks.h)

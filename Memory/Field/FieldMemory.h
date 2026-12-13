@@ -8,6 +8,7 @@
 #include "../../Types/Enums.h"
 
 // Unsafe read
-char readField(const FieldState* gameField, int width, int x, int y);
+char readFieldChar(const FieldState* gameField, int width, int x, int y);
+FieldState readField(const FieldState* gameField, int width, int x, int y);
 
 #endif //TIKTAKTOE_FIELDMEMORY_H
