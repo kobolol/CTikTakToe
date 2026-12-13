@@ -31,5 +31,8 @@ FieldState CheckWin(FieldState* gameField, int height, int width) {
         }
     }
 
+    // Schräg checken
+
+
     return EMTPY;
 }
