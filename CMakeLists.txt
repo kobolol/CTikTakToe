@@ -13,5 +13,5 @@ add_executable(TikTakToe main.c
         Memory/Field/FieldMemory.h
         Game/Loop/Loop.c
         Game/Loop/Loop.h
-        Game/Core/Actions/Action.cpp
+        Game/Core/Actions/Action.c
         Game/Core/Actions/Action.h)

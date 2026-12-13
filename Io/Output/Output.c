@@ -54,7 +54,7 @@ void greetings(const char* gameName) {
 
 // Gibt immer einen aus 3 Zeichen bestehenden String zurück (001, 015 oder auch " X " oder " O ")
 static void readRowOrSelectorPlaceholder(const FieldState *gameField, int width, int x, int y, char output[4]) {
-    const char result =  readField(gameField, width, x, y);
+    const char result = readField(gameField, width, x, y);
     int selectorPlaceholder  = y * width + x + 1;
 
     if (result == ' ') {
@@ -67,6 +67,9 @@ static void readRowOrSelectorPlaceholder(const FieldState *gameField, int width,
         else {
             sprintf(output, "%d", selectorPlaceholder);
         }
+    }
+    else {
+        sprintf(output, " %c ", result);
     }
 }
 
