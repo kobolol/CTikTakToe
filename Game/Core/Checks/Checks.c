@@ -7,32 +7,50 @@
 #include "../../../Memory/Field/FieldMemory.h"
 
 FieldState CheckWin(FieldState* gameField, int height, int width) {
-    // Horizontal checken
-    for (int y = 0; y < height; y++) {
-        for (int x = 1; x + 1 < width; x++) {
-            const FieldState one = readField(gameField, width, x - 1, y);
-            const FieldState two = readField(gameField, width, x, y);
-            const FieldState three = readField(gameField, width, x + 1, y);
-            if (one == two && one == three && one != EMTPY) {
-                return one;
+    // Geht alle möglichen 3er Kombinationen durch und checkt dabei Horizontal, Vertikal und Schraeg
+    for (int y = 1; y < height - 1; y++) {
+        for (int x = 1; x < width - 1; x++) {
+            /*
+             * Das Array sieht aus das hier (Zahlen sind der Offset des Arrays):
+             * 0 1 2
+             * 3 4 5
+             * 6 7 8
+             */
+            FieldState includedFields[9] = {
+                readField(gameField, width, x - 1, y - 1),
+                readField(gameField, width, x, y - 1),
+                readField(gameField, width, x + 1, y - 1),
+                readField(gameField, width, x - 1, y),
+                readField(gameField, width, x, y),
+                readField(gameField, width, x + 1, y),
+                readField(gameField, width, x - 1, y + 1),
+                readField(gameField, width, x, y + 1),
+                readField(gameField, width, x + 1, y + 1),
+            };
+
+            // Horizontaler Check
+            for (int i = 0; i < 9; i += 3) {
+                if (includedFields[i] == includedFields[i + 1] && includedFields[i] == includedFields[i + 2] && includedFields[i] != EMTPY) {
+                    return includedFields[i];
+                }
+            }
+
+            // Vertikaler Check
+            for (int i = 0; i < 3; i++) {
+                if (includedFields[i] == includedFields[i + 3] && includedFields[i] == includedFields[i + 6] && includedFields[i] != EMTPY) {
+                    return includedFields[i];
+                }
+            }
+
+            // Schraeg Check
+            if (includedFields[0] == includedFields[4] && includedFields[0] == includedFields[8] && includedFields[0] != EMTPY) {
+                return includedFields[0];
+            }
+            if (includedFields[2] == includedFields[4] && includedFields[2] == includedFields[6] && includedFields[2] != EMTPY) {
+                return includedFields[2];
             }
         }
     }
-
-    // Vertikal checken
-    for (int x = 0; x < width; x++) {
-        for (int y = 1; y + 1 < height; y++) {
-            const FieldState one = readField(gameField, width, x, y - 1);
-            const FieldState two = readField(gameField, width, x, y);
-            const FieldState three = readField(gameField, width, x, y + 1);
-            if (one == two && one == three && one != EMTPY) {
-                return one;
-            }
-        }
-    }
-
-    // Schräg checken
-
 
     return EMTPY;
 }
